@@ -6,44 +6,60 @@ A collection of MATLAB implementations of classical numerical methods, written f
 
 ## Contents
 
-| Method | Folder | Description |
+### Root finding — [`root-finding`](root-finding)
+
+| Method | File | Description |
 | :--- | :--- | :--- |
-| Gaussian elimination | [`gaussian-elimination`](gaussian-elimination) | Solves `A*x = b` using forward elimination and back substitution |
+| Interval search | [`ivt.m`](root-finding/ivt.m) | Finds an interval containing a root by checking for a sign change (Intermediate Value Theorem) |
+| Bisection method | [`bisection.m`](root-finding/bisection.m) | Repeatedly halves an interval `[a, b]` with `f(a)·f(b) < 0` and prints an iteration table |
+| Fixed-point iteration | [`fixed_point.m`](root-finding/fixed_point.m) | Solves `x = g(x)` by iterating `x_{k+1} = g(x_k)` |
+| Newton–Raphson method | [`newton_raphson.m`](root-finding/newton_raphson.m) | Finds a root of `f(x) = 0` using the derivative `f'(x)` |
+| Newton's method for systems | [`newton_system.m`](root-finding/newton_system.m) | Solves a system of nonlinear equations `F(x) = 0` using the Jacobian matrix |
 
-More methods will be added over time.
+### Linear systems — [`linear-systems`](linear-systems)
 
-## Gaussian Elimination
+| Method | File | Description |
+| :--- | :--- | :--- |
+| Gaussian elimination | [`gauss_elimination.m`](linear-systems/gauss_elimination.m) | Direct solution of `Ax = b` by forward elimination and back substitution |
+| Gauss–Seidel method | [`gauss_seidel.m`](linear-systems/gauss_seidel.m) | Iterative solution of `Ax = b`, using each updated value immediately |
 
-### Method
+### Interpolation — [`interpolation`](interpolation)
 
-To solve the linear system **Ax = b**, the method has two stages:
+| Method | File | Description |
+| :--- | :--- | :--- |
+| Lagrange interpolation | [`lagrange_interpolation.m`](interpolation/lagrange_interpolation.m) | Evaluates the Lagrange interpolating polynomial at a given point |
+| Newton's divided differences | [`newton_divided_difference.m`](interpolation/newton_divided_difference.m) | Builds the divided-difference table and evaluates Newton's interpolating polynomial |
 
-1. **Forward elimination.** The entries below the diagonal are eliminated column by column, reducing the matrix to upper triangular form.
-2. **Back substitution.** The unknowns are found from the last equation upward.
+### Curve fitting — [`curve-fitting`](curve-fitting)
 
-### Example
+| Method | File | Description |
+| :--- | :--- | :--- |
+| Least-squares straight line | [`least_squares_line.m`](curve-fitting/least_squares_line.m) | Fits `y = a + bx` to data by least squares and predicts a new value |
 
-The script solves the system
+### Eigenvalues — [`eigenvalues`](eigenvalues)
 
-```
- 2x₁ +  x₂ - 3x₃ =   8
--3x₁ -  x₂ + 2x₃ = -11
--2x₁ +  x₂ + 2x₃ =  -3
-```
+| Method | File | Description |
+| :--- | :--- | :--- |
+| Power method | [`power_method.m`](eigenvalues/power_method.m) | Estimates the dominant eigenvalue and its eigenvector |
+| QR algorithm | [`qr_algorithm.m`](eigenvalues/qr_algorithm.m) | Computes all eigenvalues by repeated QR factorization (Gram–Schmidt and built-in `qr`) |
 
-Output:
+### Numerical integration — [`numerical-integration`](numerical-integration)
 
-```
-Solution:
-    2.8889
-    2.5556
-    0.1111
-```
+| Method | File | Description |
+| :--- | :--- | :--- |
+| Trapezoidal and Simpson's 1/3 rules | [`trapezoidal_simpson.m`](numerical-integration/trapezoidal_simpson.m) | Composite trapezoidal and Simpson's 1/3 rules, with error against a reference value |
 
-The exact solution is x = (26/9, 23/9, 1/9).
+## Running the code
 
-### Running the code
+Each file is a standalone MATLAB script.
 
-Open `gaussian-elimination/gauss_elimination.m` in MATLAB and click **Run**. To solve a different system, change `A` and `b` at the top of the script.
+1. Open the file in MATLAB.
+2. Click **Run**.
+3. To solve a different problem, edit the function, matrix or data defined at the top of the script.
 
-**Note:** this version does not use pivoting, so every pivot `A(k,k)` must be non-zero during elimination.
+`lagrange_interpolation.m` and `newton_divided_difference.m` ask for the interpolation point in the Command Window when they run.
+
+## Notes
+
+- These scripts are written for learning, so each one shows the algorithm step by step instead of relying on MATLAB's built-in solvers.
+- `gauss_elimination.m` does not use pivoting, so every pivot `A(k,k)` must be non-zero during elimination.
