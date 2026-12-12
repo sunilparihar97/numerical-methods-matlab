@@ -63,3 +63,7 @@ Each file is a standalone MATLAB script.
 
 - These scripts are written for learning, so each one shows the algorithm step by step instead of relying on MATLAB's built-in solvers.
 - `gauss_elimination.m` does not use pivoting, so every pivot `A(k,k)` must be non-zero during elimination.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
