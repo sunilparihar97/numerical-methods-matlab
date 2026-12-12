@@ -8,7 +8,7 @@ A collection of MATLAB implementations of classical numerical methods, written f
 
 | Method | Folder | Description |
 | :--- | :--- | :--- |
-| Gaussian elimination | [`gaussian-elimination`](gaussian-elimination) | Solves `A*x = b` using forward elimination with partial pivoting and back substitution |
+| Gaussian elimination | [`gaussian-elimination`](gaussian-elimination) | Solves `A*x = b` using forward elimination and back substitution |
 
 More methods will be added over time.
 
@@ -18,23 +18,23 @@ More methods will be added over time.
 
 To solve the linear system **Ax = b**, the method has two stages:
 
-1. **Forward elimination.** The matrix is reduced to upper triangular form. At each step, *partial pivoting* swaps rows so that the largest available pivot (in absolute value) is used. This avoids division by zero and limits the growth of round-off error.
+1. **Forward elimination.** The entries below the diagonal are eliminated column by column, reducing the matrix to upper triangular form.
 2. **Back substitution.** The unknowns are found from the last equation upward.
 
-The method requires about (2/3)n³ floating-point operations for an n × n system.
+### Example
 
-### Usage
+The script solves the system
 
-```matlab
-A = [2 1 -3; -3 -1 2; -2 1 2];
-b = [8; -11; -3];
-x = gauss_elimination(A, b)
+```
+ 2x₁ +  x₂ - 3x₃ =   8
+-3x₁ -  x₂ + 2x₃ = -11
+-2x₁ +  x₂ + 2x₃ =  -3
 ```
 
 Output:
 
 ```
-x =
+Solution:
     2.8889
     2.5556
     0.1111
@@ -42,15 +42,8 @@ x =
 
 The exact solution is x = (26/9, 23/9, 1/9).
 
-Run `example_gauss.m` to solve this example and compare the result with MATLAB's built-in `A\b`.
+### Running the code
 
-## Requirements
+Open `gaussian-elimination/gauss_elimination.m` in MATLAB and click **Run**. To solve a different system, change `A` and `b` at the top of the script.
 
-MATLAB R2016b or later. The code also runs in GNU Octave.
-
-## Running the code
-
-```matlab
-cd gaussian-elimination
-example_gauss
-```
+**Note:** this version does not use pivoting, so every pivot `A(k,k)` must be non-zero during elimination.
