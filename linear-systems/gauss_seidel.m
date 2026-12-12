@@ -1,6 +1,6 @@
 clc;
 clear;
-
+%% 1st approach
 A = [8 2 -3; 1 5 1; 2 -5 8];
 b = [-13; 12; 12];
 
@@ -32,7 +32,7 @@ end
 disp('Solution:');
 disp(x);
 
-%%
+%% 2nd approach
 A = [4, 1; 1, 3];
 b = [7; 5];
 x = [0; 0];        % Initial guess
